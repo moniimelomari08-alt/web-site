@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRIT — Streetwear Built to Last</title>
+<meta name="description" content="Grit — modern streetwear essentials. Hoodies, tees, outerwear and accessories built for the street.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">GRIT<small>EST. STREETWEAR CO.</small></a>
+
+    <nav class="main-nav">
+      <a href="#shop">Shop</a>
+      <a href="#new">New Arrivals</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="cart-btn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="hero-tag">New Season — Drop 004</span>
+    <h1>BUILT FOR<br>THE <span>STREET</span></h1>
+    <p>Heavyweight fabrics, boxy silhouettes, and no-nonsense construction. Grit makes the pieces that hold up — on the block, on the train, on repeat.</p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn btn-solid">Shop the Drop</a>
+      <a href="#about" class="btn">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOP ===================== -->
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Shop All</h2>
+      <span class="eyebrow" id="product-total-count"></span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="chip-row" id="category-chips"></div>
+      <select class="sort-select" id="sort-select">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section-tight" id="about" style="background:var(--black); color:var(--white);">
+  <div class="wrap" style="max-width:720px;">
+    <span class="eyebrow" style="color:var(--beige);">About Grit</span>
+    <h2 style="font-family:var(--f-display); font-size:clamp(26px,4vw,40px); margin-top:14px; letter-spacing:-.01em;">No filler. Just fabric that works as hard as you do.</h2>
+    <p style="color:var(--grey-light); margin-top:18px; font-size:14.5px; line-height:1.8;">Grit was started on the idea that streetwear shouldn't fall apart after one wash. Every piece is built from heavyweight materials and tested for the daily grind — long shifts, long commutes, long nights. Minimal branding, maximum durability.</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">GRIT</span>
+        <p>Modern streetwear essentials, built for the block and beyond.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">Hoodies</a></li>
+          <li><a href="#shop">Tees</a></li>
+          <li><a href="#shop">Outerwear</a></li>
+          <li><a href="#shop">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Twitter / X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GRIT. All rights reserved.</span>
+      <span>Designed for the street.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== OVERLAY ===================== -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ===================== QUICK VIEW MODAL ===================== -->
+<div class="modal" id="quick-view">
+  <button class="modal-close" id="close-quick-view" aria-label="Close">✕</button>
+  <div class="pv-grid">
+    <div class="pv-media"><img src="" alt=""></div>
+    <div class="pv-body">
+      <span class="product-cat pv-cat"></span>
+      <h3 class="pv-name"></h3>
+      <span class="pv-price"></span>
+      <p class="pv-desc"></p>
+      <div class="pv-stock"></div>
+
+      <div>
+        <span class="field-label">Size</span>
+        <div class="size-row"></div>
+      </div>
+
+      <div>
+        <span class="field-label">Quantity</span>
+        <div class="qty-row">
+          <button class="qty-minus" type="button" aria-label="Decrease quantity">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-plus" type="button" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <button class="btn btn-solid btn-block pv-add-btn">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CART DRAWER ===================== -->
+<aside class="drawer" id="cart-drawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="modal-close" id="close-cart" aria-label="Close cart" style="position:static;">✕</button>
+  </div>
+  <div class="drawer-items" id="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+    <button class="btn btn-solid btn-block" id="checkout-btn" disabled>Checkout</button>
+    <p class="drawer-note">Shipping & taxes calculated at checkout.</p>
+  </div>
+</aside>
+
+<!-- ===================== CHECKOUT MODAL ===================== -->
+<div class="modal" id="checkout-modal">
+  <button class="modal-close" id="close-checkout" aria-label="Close">✕</button>
+
+  <div class="checkout-grid">
+    <form class="checkout-form" id="checkout-form">
+      <h3>Checkout</h3>
+      <span class="eyebrow">Shipping details</span>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="ck-name">Full Name</label>
+          <input id="ck-name" name="name" type="text" required placeholder="Jane Doe">
+        </div>
+        <div class="form-group full">
+          <label for="ck-email">Email</label>
+          <input id="ck-email" name="email" type="email" required placeholder="jane@email.com">
+        </div>
+        <div class="form-group full">
+          <label for="ck-phone">Phone</label>
+          <input id="ck-phone" name="phone" type="tel" required placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group full">
+          <label for="ck-address">Street Address</label>
+          <input id="ck-address" name="address" type="text" required placeholder="123 Block Ave">
+        </div>
+        <div class="form-group">
+          <label for="ck-city">City</label>
+          <input id="ck-city" name="city" type="text" required placeholder="Casablanca">
+        </div>
+        <div class="form-group">
+          <label for="ck-zip">ZIP / Postal Code</label>
+          <input id="ck-zip" name="zip" type="text" required placeholder="20000">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-solid btn-block" style="margin-top:6px;">Place Order</button>
+    </form>
+
+    <div class="checkout-summary">
+      <h4>Order Summary</h4>
+      <div id="checkout-summary-lines"></div>
+      <div class="summary-total"><span>Total</span><span id="checkout-total">$0.00</span></div>
+    </div>
+  </div>
+
+  <div class="confirm-panel hide" id="confirm-panel">
+    <div class="confirm-icon">✓</div>
+    <h3>Order Placed</h3>
+    <p style="color:var(--grey); font-size:14px; max-width:360px;">Thanks for shopping Grit. A confirmation has been recorded — the team will process your order shortly.</p>
+    <span class="confirm-order-id" id="confirm-order-id"></span>
+    <button class="btn" style="margin-top:20px;" onclick="document.getElementById('overlay').click()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

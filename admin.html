@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRIT — Admin Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <span class="logo">GRIT<small>ADMIN PANEL</small></span>
+    <form id="login-form">
+      <input type="password" id="login-password" placeholder="Admin password" required autocomplete="current-password">
+      <button type="submit" class="btn btn-block">Sign In</button>
+      <p class="login-error" id="login-error"></p>
+    </form>
+    <p>Default password: <strong style="color:var(--white);">grit-admin</strong></p>
+  </div>
+</div>
+
+<!-- ===================== ADMIN SHELL ===================== -->
+<div class="admin-shell hide" id="admin-shell">
+
+  <aside class="admin-side">
+    <span class="logo">GRIT<small>ADMIN PANEL</small></span>
+    <nav class="admin-nav">
+      <button class="active" data-view="dashboard-view">Dashboard</button>
+      <button data-view="products-view">Products</button>
+      <button data-view="orders-view">Orders</button>
+    </nav>
+    <div class="admin-side-foot">
+      <a href="index.html" target="_blank" rel="noopener">↗ View Storefront</a>
+      <a href="#" id="logout-link" style="margin-top:10px; display:flex;">⎋ Log Out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- ---------- DASHBOARD VIEW ---------- -->
+    <section id="dashboard-view" class="admin-view">
+      <div class="admin-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Overview of the Grit store — updates live as products and orders change.</p>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <span class="eyebrow">Products</span>
+          <div class="stat-value" id="stat-products">0</div>
+          <div class="stat-sub">Live on storefront</div>
+        </div>
+        <div class="stat-card">
+          <span class="eyebrow">Total Orders</span>
+          <div class="stat-value" id="stat-orders">0</div>
+          <div class="stat-sub">All time</div>
+        </div>
+        <div class="stat-card">
+          <span class="eyebrow">Revenue</span>
+          <div class="stat-value" id="stat-revenue">$0</div>
+          <div class="stat-sub">All time</div>
+        </div>
+        <div class="stat-card">
+          <span class="eyebrow">Low Stock</span>
+          <div class="stat-value" id="stat-lowstock">0</div>
+          <div class="stat-sub">5 units or fewer</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent Orders</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="dashboard-orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PRODUCTS VIEW ---------- -->
+    <section id="products-view" class="admin-view hide">
+      <div class="admin-head">
+        <div>
+          <h1>Products</h1>
+          <p>Add, edit, or remove products. Changes appear on the storefront instantly.</p>
+        </div>
+        <button class="btn btn-solid" id="add-product-btn">+ Add Product</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>All Products</h2>
+          <span class="eyebrow" id="products-count-label"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th style="text-align:right;">Actions</th></tr>
+            </thead>
+            <tbody id="products-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ORDERS VIEW ---------- -->
+    <section id="orders-view" class="admin-view hide">
+      <div class="admin-head">
+        <div>
+          <h1>Orders</h1>
+          <p>Every order placed at checkout on the storefront.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>All Orders</h2>
+          <span class="eyebrow" id="orders-count-label"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th style="text-align:right;">Actions</th></tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== PRODUCT FORM MODAL ===================== -->
+<div class="overlay" id="admin-overlay"></div>
+
+<div class="admin-modal" id="product-modal">
+  <div class="admin-modal-head">
+    <h3 id="product-modal-title">Add Product</h3>
+    <button class="modal-close" id="close-product-modal" style="position:static;" aria-label="Close">✕</button>
+  </div>
+  <form id="product-form">
+    <div class="admin-modal-body">
+
+      <div class="image-upload">
+        <div class="image-preview"><img id="product-image-preview" src="" alt=""></div>
+        <div class="upload-controls">
+          <span class="field-label" style="margin:0;">Product Image</span>
+          <input type="file" id="product-image-file" accept="image/*">
+          <input type="text" id="product-image-url" placeholder="or paste an image URL">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="p-name">Product Name</label>
+        <input id="p-name" required placeholder="e.g. Concrete Hoodie">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-category">Category</label>
+          <input id="p-category" required placeholder="e.g. Hoodies" list="category-list">
+          <datalist id="category-list"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="p-price">Price (USD)</label>
+          <input id="p-price" type="number" min="0" step="0.01" required placeholder="88.00">
+        </div>
+        <div class="form-group">
+          <label for="p-compare">Compare-at Price (optional)</label>
+          <input id="p-compare" type="number" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label for="p-stock">Stock Quantity</label>
+          <input id="p-stock" type="number" min="0" step="1" required placeholder="24">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="p-sizes">Available Sizes (comma separated)</label>
+        <input id="p-sizes" placeholder="S, M, L, XL">
+      </div>
+
+      <div class="form-group">
+        <label for="p-desc">Description</label>
+        <textarea id="p-desc" placeholder="Short product description shown on the storefront"></textarea>
+      </div>
+
+      <label style="display:flex; align-items:center; gap:8px; flex-direction:row; text-transform:none; letter-spacing:0; font-family:var(--f-body); font-size:13px; color:var(--black);">
+        <input type="checkbox" id="p-featured" style="width:16px; height:16px;"> Feature this product on the storefront
+      </label>
+
+    </div>
+    <div class="admin-modal-foot">
+      <button type="button" class="btn" id="cancel-product-btn">Cancel</button>
+      <button type="submit" class="btn btn-solid" id="save-product-btn">Save Product</button>
+    </div>
+  </form>
+</div>
+
+<!-- ===================== ORDER DETAIL MODAL ===================== -->
+<div class="admin-modal" id="order-modal">
+  <div class="admin-modal-head">
+    <h3>Order Detail</h3>
+    <button class="modal-close" id="close-order-modal" style="position:static;" aria-label="Close">✕</button>
+  </div>
+  <div class="order-detail" id="order-detail-content"></div>
+</div>
+
+<div class="toast" id="admin-toast"></div>
+
+<script src="script.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
